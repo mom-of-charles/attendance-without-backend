@@ -1,0 +1,47 @@
+<!-- pages/bind/bind.wxml -->
+<view class="bind-page">
+  <view class="page-header">
+    <view class="page-title">绑定学生信息</view>
+    <view class="page-subtitle">请填写真实信息，绑定后可在登录页重新修改</view>
+  </view>
+
+  <view class="form-card">
+    <view class="field-group">
+      <view class="field-label">学号</view>
+      <view class="input-shell">
+        <text class="input-icon">#</text>
+        <input
+          class="field-input"
+          value="{{studentId}}"
+          bindinput="inputStudentId"
+          placeholder="请输入学号"
+          maxlength="30"
+        />
+      </view>
+    </view>
+
+    <view class="field-group field-group-spaced">
+      <view class="field-label">姓名</view>
+      <view class="input-shell">
+        <text class="input-icon">人</text>
+        <input
+          class="field-input"
+          value="{{studentName}}"
+          bindinput="inputStudentName"
+          placeholder="请输入姓名"
+          maxlength="20"
+        />
+      </view>
+    </view>
+
+    <button
+      class="bind-button {{!studentId || !studentName ? 'bind-button-disabled' : ''}}"
+      bindtap="bind"
+    >确认绑定</button>
+  </view>
+
+  <view class="form-tip">
+    <text class="tip-dot"></text>
+    学生信息仅保存在当前设备中
+  </view>
+</view>

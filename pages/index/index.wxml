@@ -1,0 +1,119 @@
+<!-- pages/index/index.wxml -->
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+    <view class="page-header">
+      <view class="page-title">每日定位打卡</view>
+      <view class="page-subtitle">请确认当前位置符合打卡要求</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">打卡人信息</view>
+      <view class="info-row">
+        <text class="info-label">学号</text>
+        <text class="info-value">{{studentId || '未绑定'}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{studentName || '未绑定'}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title-row">
+        <view class="card-title card-title-compact">固定打卡地点</view>
+        <text class="map-entry" bindtap="openMap">打开地图查看</text>
+      </view>
+      <view class="place-row">
+        <view class="place-icon">⌖</view>
+        <view class="place-content">
+          <view class="place-name">{{attendanceTarget.name}}</view>
+          <view class="place-address">{{attendanceTarget.address}}</view>
+      <view class="place-range">有效范围：目标点 {{attendanceTarget.radius}} 米内</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="status-card status-loading" wx:if="{{locating}}">
+      <view class="status-dot"></view>
+      <view>
+        <view class="status-title">正在获取当前位置</view>
+        <view class="status-desc">请稍候，不要离开当前页面</view>
+      </view>
+    </view>
+
+    <view class="status-card status-error" wx:elif="{{locationErr}}">
+      <view class="status-symbol">!</view>
+      <view>
+        <view class="status-title">定位失败</view>
+        <view class="status-desc">{{locationErr}}</view>
+      </view>
+    </view>
+
+    <view class="status-card status-success" wx:elif="{{distance !== null && inRange}}">
+      <view class="status-symbol">✓</view>
+      <view>
+        <view class="status-title">已在打卡区域内</view>
+        <view class="status-desc">距离目标点约 {{distance}} 米</view>
+      </view>
+    </view>
+
+    <view class="status-card status-out" wx:elif="{{distance !== null}}">
+      <view class="status-symbol">×</view>
+      <view>
+        <view class="status-title">不在打卡区域内</view>
+        <view class="status-desc">距离目标点约 {{distance}} 米</view>
+      </view>
+    </view>
+
+    <view class="status-card status-pending" wx:else>
+      <view class="status-symbol">…</view>
+      <view>
+        <view class="status-title">等待定位结果</view>
+        <view class="status-desc">获取位置后将自动判断打卡范围</view>
+      </view>
+    </view>
+
+    <button
+      wx:if="{{checked}}"
+      class="check-button checked-button"
+      disabled
+    >✓ 已完成打卡</button>
+
+    <button
+      wx:else
+      class="check-button {{!inRange || locating || locationErr ? 'disabled-button' : ''}}"
+      bindtap="check"
+      disabled="{{!inRange || locating || locationErr}}"
+      hover-class="none"
+    >{{locating ? '定位中…' : (inRange ? '立即打卡' : '暂时无法打卡')}}</button>
+
+    <view class="card last-check" wx:if="{{checked}}">
+      <view class="last-check-label">最近一次打卡</view>
+      <view class="last-check-time">{{checkTime}}</view>
+    </view>
+
+    <view class="safe-space"></view>
+  </view>
+
+  <view class="map-mask" wx:if="{{showMap}}" bindtap="closeMap"></view>
+
+  <view class="map-container" wx:if="{{showMap}}">
+    <view class="map-handle"></view>
+    <view class="map-header">
+      <view class="map-title-area">
+        <view class="map-title">{{attendanceTarget.name}}</view>
+        <view class="map-address">{{attendanceTarget.address}}</view>
+      </view>
+      <text class="map-close" bindtap="closeMap">关闭</text>
+    </view>
+    <map
+      class="map-view"
+      longitude="{{attendanceTarget.longitude}}"
+      latitude="{{attendanceTarget.latitude}}"
+      markers="{{markers}}"
+      scale="16"
+      show-location
+    ></map>
+  </view>
+</scroll-view>

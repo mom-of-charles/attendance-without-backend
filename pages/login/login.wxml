@@ -1,0 +1,34 @@
+<!-- pages/login/login.wxml -->
+<view class="login-page">
+  <view class="brand-area">
+    <view class="brand-mark">
+      <view class="brand-check">✓</view>
+    </view>
+    <view class="brand-title">假期打卡</view>
+    <view class="brand-subtitle">记录每一次按时到达</view>
+  </view>
+
+  <view class="welcome-card">
+    <view class="welcome-title">
+      {{hasBound ? '欢迎回来，' + studentName : '开始使用'}}
+    </view>
+    <view class="welcome-desc" wx:if="{{hasBound}}">
+      学生信息已绑定，可以进入打卡页面
+    </view>
+    <view class="welcome-desc" wx:else>
+      首次使用需要先填写学号和姓名
+    </view>
+
+    <button class="primary-button" bindtap="login">
+      {{hasBound ? '进入打卡' : '绑定学生信息'}}
+    </button>
+
+    <button
+      wx:if="{{hasBound}}"
+      class="secondary-button"
+      bindtap="rebind"
+    >重新绑定信息</button>
+  </view>
+
+  <view class="privacy-tip">位置信息仅用于判断是否进入打卡区域</view>
+</view>

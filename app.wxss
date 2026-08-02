@@ -1,0 +1,15 @@
+/** app.wxss **/
+page {
+  min-height: 100%;
+  color: #1f2329;
+  background: #f3f6f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+button::after {
+  border: none;
+}
+
+.safe-bottom {
+  height: calc(36rpx + env(safe-area-inset-bottom));
+}

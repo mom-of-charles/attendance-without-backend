@@ -1,0 +1,102 @@
+.bind-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 52rpx 30rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.page-header {
+  padding: 0 8rpx 38rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  margin-top: 12rpx;
+  color: #7a828e;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.form-card {
+  padding: 36rpx 30rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 38rpx rgba(31, 35, 41, 0.07);
+}
+
+.field-group-spaced {
+  margin-top: 30rpx;
+}
+
+.field-label {
+  margin-bottom: 14rpx;
+  font-size: 27rpx;
+  font-weight: 650;
+}
+
+.input-shell {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid #e3e7eb;
+  border-radius: 16rpx;
+  background: #f8f9fa;
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46rpx;
+  height: 46rpx;
+  margin-right: 16rpx;
+  border-radius: 13rpx;
+  color: #07883f;
+  background: #eaf8ef;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.field-input {
+  min-width: 0;
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.bind-button {
+  height: 90rpx;
+  margin-top: 42rpx;
+  border-radius: 18rpx;
+  color: #ffffff;
+  background: #07c160;
+  font-size: 29rpx;
+  font-weight: 650;
+  line-height: 90rpx;
+  box-shadow: 0 12rpx 24rpx rgba(7, 193, 96, 0.2);
+}
+
+.bind-button-disabled {
+  background: #a7dfbd;
+  box-shadow: none;
+}
+
+.form-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28rpx;
+  color: #9299a3;
+  font-size: 23rpx;
+}
+
+.tip-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #07c160;
+}
